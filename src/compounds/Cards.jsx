@@ -1,4 +1,4 @@
-function Card({ card, setCards }) {
+function Card({ card, setCards, score, setScore }) {
   const handleClick = () => {
     if (card.clicked) return console.log("this card has already been clicked");
     setCards((prevCards) =>
@@ -13,11 +13,19 @@ function Card({ card, setCards }) {
   );
 }
 
-export default function CardGrid({ cards, setCards }) {
+export default function CardGrid({ cards, setCards, score, setScore }) {
   return (
     <div className="cardGrid">
       {cards.map((card) => {
-        return <Card key={card.id} card={card} setCards={setCards} />;
+        return (
+          <Card
+            key={card.id}
+            card={card}
+            setCards={setCards}
+            score={score}
+            setScore={setScore}
+          />
+        );
       })}
     </div>
   );

@@ -1,6 +1,9 @@
-function Card({ card, setCards, score, setScore }) {
+function Card({ card, setCards, score, setScore, bestScore, setBestScore }) {
   const handleClick = () => {
-    if (card.clicked) return console.log("this card has already been clicked");
+    if (card.clicked) {
+      if (score > bestScore) setBestScore(score);
+      return console.log("this card has already been clicked");
+    }
     setCards((prevCards) =>
       prevCards.map((c) => (c.id === card.id ? { ...c, clicked: true } : c))
     );
@@ -13,7 +16,14 @@ function Card({ card, setCards, score, setScore }) {
   );
 }
 
-export default function CardGrid({ cards, setCards, score, setScore }) {
+export default function CardGrid({
+  cards,
+  setCards,
+  score,
+  setScore,
+  bestScore,
+  setBestScore,
+}) {
   return (
     <div className="cardGrid">
       {cards.map((card) => {
@@ -24,6 +34,8 @@ export default function CardGrid({ cards, setCards, score, setScore }) {
             setCards={setCards}
             score={score}
             setScore={setScore}
+            bestScore={bestScore}
+            setBestScore={setBestScore}
           />
         );
       })}

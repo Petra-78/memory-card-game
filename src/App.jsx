@@ -8,20 +8,21 @@ import "./App.css";
 
 function App() {
   const generateArray = (length) => {
-    const cards = [];
-    for (let i = 0; i < length; i++) {
+    const ids = new Set();
+    while (ids.size < length) {
       const randomNum = Math.floor(Math.random() * 599);
-      cards.push(randomNum);
+      ids.add(randomNum);
     }
-    return cards;
+    return Array.from(ids);
   };
 
   const [score, setScore] = useState(0);
+  const [allTimeScore, setAllTimeScore] = useState(score);
   const [bestScore, setBestScore] = useState(0);
   const [cards, setCards] = useState([]);
   const [selected, setSelected] = useState("easy");
   const [apiUrl, setApiUrl] = useState(
-    "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(4)
+    "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(6)
   );
 
   const [gameStarted, setGameStarted] = useState(false);
@@ -49,83 +50,99 @@ function App() {
     getData();
   }, [apiUrl, gameStarted]);
 
-  const handleGameStart = (level = selected) => {
+  const handleGameStart = (selected) => {
     setCards([]);
-    let url;
-    if (level === "medium") {
-      url =
-        "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(12);
-    } else if (level === "hard") {
-      url =
-        "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(18);
+
+    if (selected === "medium") {
+      setApiUrl(
+        "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(12)
+      );
+    } else if (selected === "hard") {
+      setApiUrl(
+        "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(18)
+      );
     } else {
-      url =
-        "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(6);
+      setApiUrl(
+        "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(6)
+      );
     }
 
-    setApiUrl(url);
     setGameStarted(true);
   };
 
   return (
-    <>
-      {!gameStarted && !isGameOver && (
-        <GameStart
-          selected={selected}
-          setSelected={setSelected}
-          handleGameStart={handleGameStart}
-        />
-      )}
-
-      {gameStarted && !isGameOver && !isGameWon && (
-        <>
-          <Scores score={score} bestScore={bestScore} />
-          <CardGrid
-            cards={cards}
-            setCards={setCards}
-            score={score}
-            setScore={setScore}
-            bestScore={bestScore}
-            setBestScore={setBestScore}
-            setIsGameOver={setIsGameOver}
-            setIsGameWon={setIsGameWon}
+    <div className="main">
+      <div className="header">
+        <button>Rules</button>
+        <h1>Memory Card Game</h1>
+        <Scores allTimeScore={allTimeScore} bestScore={bestScore} />
+      </div>
+      <div className="content">
+        {!gameStarted && !isGameOver && (
+          <GameStart
+            selected={selected}
+            setSelected={setSelected}
+            handleGameStart={handleGameStart}
           />
-        </>
-      )}
+        )}
 
-      {isGameOver && (
-        <GameOver
-          onRestart={() => {
-            setIsGameOver(false);
-            setGameStarted(false);
-            setScore(0);
-            setCards([]);
-          }}
-        />
-      )}
-      {isGameWon && (
-        <GameWin
-          onQuit={() => {
-            setIsGameWon(false);
-            setGameStarted(false);
-            setScore(0);
-            setCards([]);
-            setSelected("easy");
-          }}
-          onNextLevel={() => {
-            setIsGameWon(false);
-            const nextLevel =
-              selected === "easy"
-                ? "medium"
-                : selected === "medium"
-                ? "hard"
-                : "hard";
-            setSelected(nextLevel);
-            handleGameStart(nextLevel);
-          }}
-        />
-      )}
-    </>
+        {gameStarted && !isGameOver && !isGameWon && (
+          <>
+            <CardGrid
+              cards={cards}
+              setCards={setCards}
+              score={score}
+              setScore={setScore}
+              allTimeScore={allTimeScore}
+              setAllTimeScore={setAllTimeScore}
+              bestScore={bestScore}
+              setBestScore={setBestScore}
+              setIsGameOver={setIsGameOver}
+              setIsGameWon={setIsGameWon}
+            />
+          </>
+        )}
+
+        {isGameOver && (
+          <GameOver
+            allTimeScore={allTimeScore}
+            bestScore={bestScore}
+            onRestart={() => {
+              setIsGameOver(false);
+              setGameStarted(false);
+              setScore(0);
+              setAllTimeScore(0);
+              setCards([]);
+            }}
+          />
+        )}
+        {isGameWon && (
+          <GameWin
+            allTimeScore={allTimeScore}
+            bestScore={bestScore}
+            onQuit={() => {
+              setIsGameWon(false);
+              setGameStarted(false);
+              setScore(0);
+              setCards([]);
+              setSelected("easy");
+            }}
+            onNextLevel={() => {
+              setIsGameWon(false);
+              setScore(0);
+              const nextLevel =
+                selected === "easy"
+                  ? "medium"
+                  : selected === "medium"
+                  ? "hard"
+                  : "hard";
+              setSelected(nextLevel);
+              handleGameStart(nextLevel);
+            }}
+          />
+        )}
+      </div>
+    </div>
   );
 }
 

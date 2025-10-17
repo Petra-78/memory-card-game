@@ -6,23 +6,43 @@ function Card({
   setScore,
   bestScore,
   setBestScore,
-  shuffleArray,
+  setIsGameOver,
+  setIsGameWon,
 }) {
   const handleClick = () => {
     if (card.clicked) {
       if (score > bestScore) setBestScore(score);
       setScore(0);
-      return console.log("this card has already been clicked");
+      setIsGameOver(true);
+      return;
     }
-    setCards((prevCards) =>
-      prevCards.map((c) => (c.id === card.id ? { ...c, clicked: true } : c))
-    );
-    setScore(score + 1);
-    shuffleArray(cards);
+
+    const newScore = score + 1;
+    setScore(newScore);
+
+    if (newScore === cards.length) {
+      setIsGameWon(true);
+    }
+
+    setCards((prev) => {
+      const updated = prev.map((c) =>
+        c.id === card.id ? { ...c, clicked: true } : c
+      );
+
+      const shuffled = [...updated];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+
+      return shuffled;
+    });
   };
+
   return (
     <div className="card" onClick={handleClick}>
-      {card.id}
+      <img src={card.image} alt={card.name} />
+      <p>{card.name}</p>
     </div>
   );
 }
@@ -34,17 +54,9 @@ export default function CardGrid({
   setScore,
   bestScore,
   setBestScore,
+  setIsGameOver,
+  setIsGameWon,
 }) {
-  const shuffleArray = (cards) => {
-    const shuffled = [...cards];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-
-    setCards(shuffled);
-  };
-
   return (
     <div className="cardGrid">
       {cards.map((card) => {
@@ -58,7 +70,8 @@ export default function CardGrid({
             setScore={setScore}
             bestScore={bestScore}
             setBestScore={setBestScore}
-            shuffleArray={() => shuffleArray(cards)}
+            setIsGameOver={setIsGameOver}
+            setIsGameWon={setIsGameWon}
           />
         );
       })}

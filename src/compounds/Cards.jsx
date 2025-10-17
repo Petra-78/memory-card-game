@@ -1,9 +1,13 @@
+import "../styles/Cards.css";
+
 function Card({
   card,
   cards,
   setCards,
   score,
   setScore,
+  allTimeScore,
+  setAllTimeScore,
   bestScore,
   setBestScore,
   setIsGameOver,
@@ -11,7 +15,7 @@ function Card({
 }) {
   const handleClick = () => {
     if (card.clicked) {
-      if (score > bestScore) setBestScore(score);
+      if (allTimeScore > bestScore) setBestScore(allTimeScore);
       setScore(0);
       setIsGameOver(true);
       return;
@@ -19,9 +23,12 @@ function Card({
 
     const newScore = score + 1;
     setScore(newScore);
+    setAllTimeScore((prev) => prev + 1);
 
     if (newScore === cards.length) {
+      if (allTimeScore > bestScore) setBestScore(allTimeScore + 1);
       setIsGameWon(true);
+      return;
     }
 
     setCards((prev) => {
@@ -52,6 +59,8 @@ export default function CardGrid({
   setCards,
   score,
   setScore,
+  allTimeScore,
+  setAllTimeScore,
   bestScore,
   setBestScore,
   setIsGameOver,
@@ -68,6 +77,8 @@ export default function CardGrid({
             setCards={setCards}
             score={score}
             setScore={setScore}
+            allTimeScore={allTimeScore}
+            setAllTimeScore={setAllTimeScore}
             bestScore={bestScore}
             setBestScore={setBestScore}
             setIsGameOver={setIsGameOver}

@@ -1,3 +1,5 @@
+import "../styles/Popups.css";
+
 export default function GameStart({ selected, setSelected, handleGameStart }) {
   return (
     <div className="gameStartContainer">
@@ -34,7 +36,7 @@ export default function GameStart({ selected, setSelected, handleGameStart }) {
           Hard
         </label>
       </div>
-      <button type="button" onClick={handleGameStart}>
+      <button type="button" onClick={() => handleGameStart(selected)}>
         Start game
       </button>
     </div>

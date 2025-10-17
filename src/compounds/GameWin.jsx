@@ -1,7 +1,16 @@
-export default function GameWin({ onQuit, onNextLevel }) {
+import "../styles/Popups.css";
+
+export default function GameWin({
+  allTimeScore,
+  bestScore,
+  onQuit,
+  onNextLevel,
+}) {
   return (
-    <div className="game-win">
+    <div className="gameWinContainer">
       <h2>You Won!</h2>
+      <h3>Score: {allTimeScore}</h3>
+      <h3>High score: {bestScore}</h3>
       <div className="buttons">
         <button onClick={onQuit}>Quit</button>
         <button onClick={onNextLevel}>Keep Playing</button>

@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import CardGrid from "./compounds/Cards";
 import Scores from "./compounds/Scores";
 import GameStart from "./compounds/GameStart";
+import GameOver from "./compounds/GameOver";
+import GameWin from "./compounds/GameWin";
 import "./App.css";
 
 function App() {
@@ -23,6 +25,8 @@ function App() {
   );
 
   const [gameStarted, setGameStarted] = useState(false);
+  const [isGameOver, setIsGameOver] = useState(false);
+  const [isGameWon, setIsGameWon] = useState(false);
 
   useEffect(() => {
     async function getData() {
@@ -45,33 +49,35 @@ function App() {
     getData();
   }, [apiUrl, gameStarted]);
 
-  const handleGameStart = () => {
+  const handleGameStart = (level = selected) => {
     setCards([]);
-    if (selected === "medium") {
-      setApiUrl(
-        "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(12)
-      );
-    } else if (selected === "hard") {
-      setApiUrl(
-        "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(18)
-      );
-    } else
-      setApiUrl(
-        "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(4)
-      );
+    let url;
+    if (level === "medium") {
+      url =
+        "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(12);
+    } else if (level === "hard") {
+      url =
+        "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(18);
+    } else {
+      url =
+        "https://bobsburgers-api.herokuapp.com/characters/" + generateArray(6);
+    }
 
+    setApiUrl(url);
     setGameStarted(true);
   };
 
   return (
     <>
-      {!gameStarted ? (
+      {!gameStarted && !isGameOver && (
         <GameStart
           selected={selected}
           setSelected={setSelected}
           handleGameStart={handleGameStart}
         />
-      ) : (
+      )}
+
+      {gameStarted && !isGameOver && !isGameWon && (
         <>
           <Scores score={score} bestScore={bestScore} />
           <CardGrid
@@ -81,8 +87,43 @@ function App() {
             setScore={setScore}
             bestScore={bestScore}
             setBestScore={setBestScore}
+            setIsGameOver={setIsGameOver}
+            setIsGameWon={setIsGameWon}
           />
         </>
+      )}
+
+      {isGameOver && (
+        <GameOver
+          onRestart={() => {
+            setIsGameOver(false);
+            setGameStarted(false);
+            setScore(0);
+            setCards([]);
+          }}
+        />
+      )}
+      {isGameWon && (
+        <GameWin
+          onQuit={() => {
+            setIsGameWon(false);
+            setGameStarted(false);
+            setScore(0);
+            setCards([]);
+            setSelected("easy");
+          }}
+          onNextLevel={() => {
+            setIsGameWon(false);
+            const nextLevel =
+              selected === "easy"
+                ? "medium"
+                : selected === "medium"
+                ? "hard"
+                : "hard";
+            setSelected(nextLevel);
+            handleGameStart(nextLevel);
+          }}
+        />
       )}
     </>
   );

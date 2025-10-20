@@ -76,7 +76,7 @@ function App() {
     <div className="main">
       <div className="header">
         <button onClick={() => setIsOpen(!isOpen)}>Rules</button>
-        <h1>Memory Card Game</h1>
+        <h1>Bobs Memory Game</h1>
         <Scores allTimeScore={allTimeScore} bestScore={bestScore} />
       </div>
       <div className="content">

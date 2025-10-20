@@ -11,6 +11,10 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --pink: palevioletred;
+  --light-pink: #ffc6d9;
+  --dark-pink: #ff5f8f;
 }
 
 a {
@@ -27,7 +31,6 @@ body {
   display: flex;
   place-items: center;
   min-width: 320px;
-  min-height: 100vh;
 }
 
 h1 {

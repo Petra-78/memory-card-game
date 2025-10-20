@@ -4,6 +4,7 @@ import Scores from "./compounds/Scores";
 import GameStart from "./compounds/GameStart";
 import GameOver from "./compounds/GameOver";
 import GameWin from "./compounds/GameWin";
+import Rules from "./compounds/Rules";
 import "./App.css";
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
   const [gameStarted, setGameStarted] = useState(false);
   const [isGameOver, setIsGameOver] = useState(false);
   const [isGameWon, setIsGameWon] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     async function getData() {
@@ -73,11 +75,12 @@ function App() {
   return (
     <div className="main">
       <div className="header">
-        <button>Rules</button>
+        <button onClick={() => setIsOpen(!isOpen)}>Rules</button>
         <h1>Memory Card Game</h1>
         <Scores allTimeScore={allTimeScore} bestScore={bestScore} />
       </div>
       <div className="content">
+        {isOpen && <Rules onClose={() => setIsOpen(false)} />}
         {!gameStarted && !isGameOver && (
           <GameStart
             selected={selected}

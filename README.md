@@ -1,16 +1,24 @@
-# React + Vite
+# Bob's Memory Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A fun **React-based memory card game** featuring characters from the **Bob’s Burgers** universe.  
+Test your memory as you try to click each unique character only once — but be careful, the cards shuffle after every click!
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🎮 Gameplay
 
-## React Compiler
+- Select your **difficulty**: Easy, Medium, or Hard
+- Click on cards — but **don’t click the same one twice!**
+- The deck shuffles after every turn
+- Lose if you repeat a card
+- Win when you click all cards correctly!
+- Advance to higher difficulty or quit after a win
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React functional components + Hooks (`useState`, `useEffect`)
+- Dynamic card generation using the **Bob’s Burgers API**
+- Difficulty scaling (6 / 12 / 18 cards)
+- Score tracking: current and best

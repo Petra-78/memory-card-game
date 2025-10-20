@@ -1,4 +1,5 @@
 import "../styles/Popups.css";
+import "../styles/GameOver.css";
 
 export default function GameOver({ allTimeScore, bestScore, onRestart }) {
   return (

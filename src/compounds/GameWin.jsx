@@ -1,4 +1,5 @@
 import "../styles/Popups.css";
+import "../styles/GameWin.css";
 
 export default function GameWin({
   allTimeScore,

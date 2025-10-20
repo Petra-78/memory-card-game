@@ -1,8 +1,10 @@
 import "../styles/Popups.css";
+import "../styles/GameStart.css";
 
 export default function GameStart({ selected, setSelected, handleGameStart }) {
   return (
     <div className="gameStartContainer">
+      <h2>Select a difficulty level</h2>
       <div className="selectDifficulty">
         <label>
           <input

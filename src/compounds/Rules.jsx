@@ -1,3 +1,5 @@
+import "../styles/Rules.css";
+
 export default function Rules({ onClose }) {
   return (
     <div className="overlay" onClick={onClose}>
